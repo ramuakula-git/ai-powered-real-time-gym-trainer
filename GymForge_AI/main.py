@@ -241,15 +241,22 @@ def main():
             )
 
     else:
-        stun_url = "stun:" + "https://google.com" + ":19302"
         context = webrtc_streamer(
-                key="exercise_analysis",
-                mode=WebRtcMode.SENDRECV,
-                video_processor_factory=VideoProcessorClass,
-                rtc_configuration={"iceServers": [{"urls": [stun_url]}]},
-                media_stream_constraints={"video": {"width": 640, "height": 360, "frameRate": 24}, "audio": False},
-                async_processing=True,
-            )
+        key="exercise_analysis",
+        mode=WebRtcMode.SENDRECV,
+        video_processor_factory=VideoProcessorClass,
+        rtc_configuration={
+            "iceServers": [
+                {"urls": ["stun:stun.l.google.com:19302"]},
+                {"urls": ["stun:stun1.l.google.com:19302"]},
+            ]
+        },
+        media_stream_constraints={
+            "video": {"width": 640, "height": 360, "frameRate": 24},
+            "audio": False,
+        },
+        async_processing=True,
+    )
 
     
 
