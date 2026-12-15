@@ -1,0 +1,1051 @@
+
+/* ---------------------------------------------------------
+   1. DESIGN TOKENS
+--------------------------------------------------------- */
+:root {
+  /* Surfaces */
+  --gf-bg: #0B0D0B;
+  --gf-sidebar: #101410;
+  --gf-card: #151A15;
+  --gf-elevated: #1D241C;
+
+  /* Accent */
+  --gf-accent: #C7F36B;
+  --gf-accent-hover: #D9FF91;
+  --gf-accent-ink: #0B0D0B;           /* text on lime */
+  --gf-accent-soft: rgba(199, 243, 107, 0.10);
+  --gf-accent-line: rgba(199, 243, 107, 0.35);
+
+  /* Text */
+  --gf-text: #F5F7F2;
+  --gf-text-muted: #A0AA9A;
+
+  /* Lines */
+  --gf-border: #2B3329;
+  --gf-border-strong: #3A4537;
+
+  /* Status */
+  --gf-success: #86EFAC;
+  --gf-success-soft: rgba(134, 239, 172, 0.10);
+  --gf-error: #FF6868;
+  --gf-error-soft: rgba(255, 104, 104, 0.10);
+  --gf-warning: #F5D76E;
+  --gf-warning-soft: rgba(245, 215, 110, 0.10);
+  --gf-info: #A0AA9A;
+  --gf-info-soft: rgba(160, 170, 154, 0.08);
+
+  /* Shape & depth */
+  --gf-radius-sm: 4px;
+  --gf-radius: 6px;
+  --gf-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px rgba(0, 0, 0, 0.35);
+  --gf-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.30);
+
+  /* Spacing scale */
+  --gf-space-1: 0.25rem;
+  --gf-space-2: 0.5rem;
+  --gf-space-3: 0.75rem;
+  --gf-space-4: 1rem;
+  --gf-space-5: 1.5rem;
+  --gf-space-6: 2rem;
+  --gf-space-7: 3rem;
+
+  /* Type */
+  --gf-font: 'AdobeClean', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Motion */
+  --gf-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --gf-fast: 140ms;
+}
+
+/* ---------------------------------------------------------
+   2. APP SHELL, LAYOUT, TYPOGRAPHY
+--------------------------------------------------------- */
+.stApp {
+  background-color: var(--gf-bg);
+  color: var(--gf-text);
+  font-family: var(--gf-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.stApp [data-testid="stAppViewContainer"] {
+  background-color: var(--gf-bg);
+}
+
+.stApp [data-testid="stHeader"] {
+  background-color: rgba(11, 13, 11, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--gf-border);
+}
+
+.stApp .block-container,
+.stApp [data-testid="stMainBlockContainer"] {
+  max-width: 980px;
+  padding: 3rem 2rem 4rem;
+}
+
+/* Headings: heavy, tight, athletic */
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4,
+.stApp h5,
+.stApp h6,
+.stApp [data-testid="stHeading"] {
+  font-family: var(--gf-font);
+  color: var(--gf-text);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.stApp h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  padding: 0 0 var(--gf-space-4);
+  margin-bottom: var(--gf-space-4);
+  border-bottom: 1px solid var(--gf-border);
+  position: relative;
+}
+
+/* Lime bar under the page title: the one signature mark */
+.stApp h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 64px;
+  height: 3px;
+  background: var(--gf-accent);
+}
+
+.stApp h2 {
+  font-size: 1.6rem;
+  font-weight: 750;
+  padding-top: var(--gf-space-5);
+}
+
+.stApp h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.stApp h4,
+.stApp h5,
+.stApp h6 {
+  font-weight: 650;
+  color: var(--gf-text-muted);
+}
+
+.stApp p,
+.stApp li,
+.stApp [data-testid="stMarkdownContainer"] {
+  font-family: var(--gf-font);
+  line-height: 1.6;
+}
+
+.stApp [data-testid="stMarkdownContainer"] strong {
+  font-weight: 700;
+  color: var(--gf-text);
+}
+
+.stApp [data-testid="stCaptionContainer"],
+.stApp [data-testid="stCaptionContainer"] p,
+.stApp small {
+  color: var(--gf-text-muted);
+  font-size: 0.85rem;
+}
+
+.stApp label,
+.stApp [data-testid="stWidgetLabel"],
+.stApp [data-testid="stWidgetLabel"] p {
+  font-family: var(--gf-font);
+  color: var(--gf-text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* ---------------------------------------------------------
+   3. SIDEBAR & NAVIGATION
+--------------------------------------------------------- */
+.stApp [data-testid="stSidebar"] {
+  background-color: var(--gf-sidebar);
+  border-right: 1px solid var(--gf-border);
+}
+
+.stApp [data-testid="stSidebarContent"] {
+  background-color: var(--gf-sidebar);
+}
+
+.stApp [data-testid="stSidebar"] h1,
+.stApp [data-testid="stSidebar"] h2,
+.stApp [data-testid="stSidebar"] h3 {
+  font-size: 1.1rem;
+  text-transform: none;
+  border-bottom: 0;
+  padding: 0;
+}
+
+.stApp [data-testid="stSidebar"] h1::after {
+  display: none;
+}
+
+.stApp [data-testid="stSidebarNav"] a,
+.stApp [data-testid="stSidebarNavLink"] {
+  font-family: var(--gf-font);
+  font-weight: 600;
+  color: var(--gf-text-muted);
+  border-radius: var(--gf-radius-sm);
+  border-left: 3px solid transparent;
+  transition: background-color var(--gf-fast) var(--gf-ease),
+              color var(--gf-fast) var(--gf-ease),
+              border-color var(--gf-fast) var(--gf-ease);
+}
+
+.stApp [data-testid="stSidebarNav"] a:hover,
+.stApp [data-testid="stSidebarNavLink"]:hover {
+  background-color: var(--gf-elevated);
+  color: var(--gf-text);
+}
+
+.stApp [data-testid="stSidebarNav"] a[aria-current="page"],
+.stApp [data-testid="stSidebarNavLink"][aria-current="page"] {
+  background-color: var(--gf-accent-soft);
+  color: var(--gf-accent);
+  border-left-color: var(--gf-accent);
+}
+
+.stApp [data-testid="stSidebarCollapseButton"] button,
+.stApp [data-testid="stSidebarCollapsedControl"] button,
+.stApp [data-testid="stExpandSidebarButton"] {
+  color: var(--gf-text-muted);
+}
+
+/* ---------------------------------------------------------
+   4. BUTTONS
+--------------------------------------------------------- */
+/* Secondary (default) */
+.stApp .stButton > button,
+.stApp .stDownloadButton > button,
+.stApp .stFormSubmitButton > button,
+.stApp .stLinkButton > a,
+.stApp [data-testid="stBaseButton-secondary"],
+.stApp [data-testid="stBaseButton-secondaryFormSubmit"] {
+  font-family: var(--gf-font);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--gf-text);
+  background-color: var(--gf-elevated);
+  border: 1px solid var(--gf-border-strong);
+  border-radius: var(--gf-radius-sm);
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  box-shadow: none;
+  transition: background-color var(--gf-fast) var(--gf-ease),
+              border-color var(--gf-fast) var(--gf-ease),
+              color var(--gf-fast) var(--gf-ease),
+              transform var(--gf-fast) var(--gf-ease);
+}
+
+.stApp .stButton > button:hover,
+.stApp .stDownloadButton > button:hover,
+.stApp .stFormSubmitButton > button:hover,
+.stApp .stLinkButton > a:hover,
+.stApp [data-testid="stBaseButton-secondary"]:hover,
+.stApp [data-testid="stBaseButton-secondaryFormSubmit"]:hover {
+  background-color: var(--gf-card);
+  border-color: var(--gf-accent);
+  color: var(--gf-accent);
+}
+
+.stApp .stButton > button:active,
+.stApp .stDownloadButton > button:active,
+.stApp .stFormSubmitButton > button:active,
+.stApp [data-testid="stBaseButton-secondary"]:active {
+  transform: translateY(1px);
+  background-color: var(--gf-bg);
+}
+
+/* Primary: lime, reserved for the main workout action */
+.stApp [data-testid="stBaseButton-primary"],
+.stApp [data-testid="stBaseButton-primaryFormSubmit"],
+.stApp .stButton > button[kind="primary"],
+.stApp .stFormSubmitButton > button[kind="primaryFormSubmit"] {
+  background-color: var(--gf-accent);
+  border-color: var(--gf-accent);
+  color: var(--gf-accent-ink);
+  font-weight: 800;
+}
+
+.stApp [data-testid="stBaseButton-primary"]:hover,
+.stApp [data-testid="stBaseButton-primaryFormSubmit"]:hover,
+.stApp .stButton > button[kind="primary"]:hover,
+.stApp .stFormSubmitButton > button[kind="primaryFormSubmit"]:hover {
+  background-color: var(--gf-accent-hover);
+  border-color: var(--gf-accent-hover);
+  color: var(--gf-accent-ink);
+  box-shadow: 0 0 0 3px var(--gf-accent-soft);
+}
+
+.stApp [data-testid="stBaseButton-primary"]:active,
+.stApp [data-testid="stBaseButton-primaryFormSubmit"]:active {
+  background-color: var(--gf-accent);
+  transform: translateY(1px);
+}
+
+/* Keep button labels visible in every state */
+.stApp .stButton > button p,
+.stApp .stDownloadButton > button p,
+.stApp .stFormSubmitButton > button p,
+.stApp [data-testid="stBaseButton-secondary"] p,
+.stApp [data-testid="stBaseButton-primary"] p {
+  font-family: var(--gf-font);
+  font-weight: inherit;
+  color: inherit;
+}
+
+/* Tertiary / minimal buttons */
+.stApp [data-testid="stBaseButton-tertiary"],
+.stApp [data-testid="stBaseButton-minimal"] {
+  background: transparent;
+  border: 0;
+  color: var(--gf-text-muted);
+}
+
+.stApp [data-testid="stBaseButton-tertiary"]:hover,
+.stApp [data-testid="stBaseButton-minimal"]:hover {
+  color: var(--gf-accent);
+  background: var(--gf-accent-soft);
+}
+
+/* Disabled */
+.stApp .stButton > button:disabled,
+.stApp .stDownloadButton > button:disabled,
+.stApp .stFormSubmitButton > button:disabled {
+  background-color: var(--gf-card);
+  border-color: var(--gf-border);
+  color: var(--gf-text-muted);
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------------------------------------------------------
+   5. FORM CONTROLS
+--------------------------------------------------------- */
+/* Text, number, text area */
+.stApp [data-baseweb="input"],
+.stApp [data-baseweb="base-input"],
+.stApp [data-baseweb="textarea"],
+.stApp [data-testid="stNumberInputContainer"] {
+  background-color: var(--gf-card);
+  border-radius: var(--gf-radius-sm);
+}
+
+.stApp [data-baseweb="input"],
+.stApp [data-baseweb="textarea"],
+.stApp [data-testid="stNumberInputContainer"] {
+  border: 1px solid var(--gf-border);
+  transition: border-color var(--gf-fast) var(--gf-ease),
+              box-shadow var(--gf-fast) var(--gf-ease);
+}
+
+.stApp [data-baseweb="input"]:hover,
+.stApp [data-baseweb="textarea"]:hover,
+.stApp [data-testid="stNumberInputContainer"]:hover {
+  border-color: var(--gf-border-strong);
+}
+
+.stApp [data-baseweb="input"]:focus-within,
+.stApp [data-baseweb="textarea"]:focus-within,
+.stApp [data-testid="stNumberInputContainer"]:focus-within {
+  border-color: var(--gf-accent);
+  box-shadow: 0 0 0 3px var(--gf-accent-soft);
+}
+
+.stApp input,
+.stApp textarea {
+  font-family: var(--gf-font);
+  color: var(--gf-text);
+  background-color: transparent;
+  caret-color: var(--gf-accent);
+}
+
+.stApp input::placeholder,
+.stApp textarea::placeholder {
+  color: var(--gf-text-muted);
+  opacity: 0.7;
+}
+
+.stApp input:disabled,
+.stApp textarea:disabled {
+  color: var(--gf-text-muted);
+  -webkit-text-fill-color: var(--gf-text-muted);
+}
+
+/* Number input steppers */
+.stApp [data-testid="stNumberInputStepDown"],
+.stApp [data-testid="stNumberInputStepUp"] {
+  background-color: var(--gf-elevated);
+  color: var(--gf-text);
+  border: 0;
+  transition: background-color var(--gf-fast) var(--gf-ease), color var(--gf-fast) var(--gf-ease);
+}
+
+.stApp [data-testid="stNumberInputStepDown"]:hover,
+.stApp [data-testid="stNumberInputStepUp"]:hover {
+  background-color: var(--gf-accent);
+  color: var(--gf-accent-ink);
+}
+
+/* Select / multiselect */
+.stApp [data-baseweb="select"] > div {
+  font-family: var(--gf-font);
+  background-color: var(--gf-card);
+  color: var(--gf-text);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius-sm);
+  transition: border-color var(--gf-fast) var(--gf-ease), box-shadow var(--gf-fast) var(--gf-ease);
+}
+
+.stApp [data-baseweb="select"] > div:hover {
+  border-color: var(--gf-border-strong);
+}
+
+.stApp [data-baseweb="select"] > div:focus-within {
+  border-color: var(--gf-accent);
+  box-shadow: 0 0 0 3px var(--gf-accent-soft);
+}
+
+.stApp [data-baseweb="select"] svg {
+  fill: var(--gf-text-muted);
+}
+
+/* Multiselect tags */
+.stApp [data-baseweb="tag"] {
+  background-color: var(--gf-accent-soft);
+  border: 1px solid var(--gf-accent-line);
+  color: var(--gf-accent);
+  border-radius: var(--gf-radius-sm);
+}
+
+/* Dropdown menus render in a portal, so they are not under .stApp */
+[data-baseweb="popover"] > div {
+  background-color: var(--gf-elevated);
+  border: 1px solid var(--gf-border-strong);
+  border-radius: var(--gf-radius-sm);
+  box-shadow: var(--gf-shadow);
+}
+
+[data-baseweb="menu"],
+[data-baseweb="popover"] ul {
+  background-color: var(--gf-elevated);
+  font-family: var(--gf-font);
+}
+
+[data-baseweb="menu"] li,
+[data-baseweb="popover"] li[role="option"] {
+  background-color: transparent;
+  color: var(--gf-text);
+  font-family: var(--gf-font);
+}
+
+[data-baseweb="menu"] li:hover,
+[data-baseweb="popover"] li[role="option"]:hover,
+[data-baseweb="menu"] li[aria-selected="true"],
+[data-baseweb="popover"] li[role="option"][aria-selected="true"] {
+  background-color: var(--gf-accent-soft);
+  color: var(--gf-accent);
+}
+
+/* Slider */
+.stApp [data-testid="stSlider"] [role="slider"] {
+  background-color: var(--gf-accent);
+  border: 2px solid var(--gf-bg);
+  box-shadow: 0 0 0 2px var(--gf-accent);
+  transition: box-shadow var(--gf-fast) var(--gf-ease);
+}
+
+.stApp [data-testid="stSlider"] [role="slider"]:hover {
+  box-shadow: 0 0 0 4px var(--gf-accent-soft), 0 0 0 2px var(--gf-accent-hover);
+}
+
+.stApp [data-testid="stSlider"] [data-testid="stThumbValue"] {
+  font-family: var(--gf-font);
+  font-weight: 800;
+  color: var(--gf-accent);
+}
+
+.stApp [data-testid="stSlider"] [data-testid="stTickBarMin"],
+.stApp [data-testid="stSlider"] [data-testid="stTickBarMax"] {
+  color: var(--gf-text-muted);
+  font-family: var(--gf-font);
+}
+
+/* Radio & checkbox & toggle */
+.stApp [data-baseweb="radio"],
+.stApp [data-baseweb="checkbox"] {
+  font-family: var(--gf-font);
+}
+
+.stApp [data-baseweb="radio"] > div:first-child,
+.stApp [data-baseweb="checkbox"] > span:first-of-type {
+  border-color: var(--gf-border-strong);
+  background-color: var(--gf-card);
+  transition: background-color var(--gf-fast) var(--gf-ease), border-color var(--gf-fast) var(--gf-ease);
+}
+
+.stApp [data-baseweb="radio"]:hover > div:first-child,
+.stApp [data-baseweb="checkbox"]:hover > span:first-of-type {
+  border-color: var(--gf-accent);
+}
+
+.stApp [data-baseweb="radio"]:has(input:checked) > div:first-child {
+  background-color: var(--gf-accent);
+  border-color: var(--gf-accent);
+}
+
+.stApp [data-baseweb="checkbox"]:has(input:checked) > span:first-of-type {
+  background-color: var(--gf-accent);
+  border-color: var(--gf-accent);
+}
+
+.stApp [data-baseweb="radio"] p,
+.stApp [data-baseweb="checkbox"] p {
+  color: var(--gf-text);
+}
+
+.stApp [data-testid="stToggle"] label:has(input:checked) [data-baseweb="checkbox"] > div:first-child {
+  background-color: var(--gf-accent);
+}
+
+/* File uploader */
+.stApp [data-testid="stFileUploaderDropzone"] {
+  background-color: var(--gf-card);
+  border: 1px dashed var(--gf-border-strong);
+  border-radius: var(--gf-radius);
+  transition: border-color var(--gf-fast) var(--gf-ease), background-color var(--gf-fast) var(--gf-ease);
+}
+
+.stApp [data-testid="stFileUploaderDropzone"]:hover {
+  border-color: var(--gf-accent);
+  background-color: var(--gf-elevated);
+}
+
+/* ---------------------------------------------------------
+   6. METRICS / REP COUNTERS / STAT CARDS
+--------------------------------------------------------- */
+.stApp [data-testid="stMetric"] {
+  background-color: var(--gf-card);
+  border: 1px solid var(--gf-border);
+  border-top: 2px solid var(--gf-accent);
+  border-radius: var(--gf-radius-sm);
+  padding: 0.25rem 0.5rem;
+  gap: 0;
+  box-shadow: none;
+  transition: border-color var(--gf-fast) var(--gf-ease), background-color var(--gf-fast) var(--gf-ease);
+}
+
+.stApp [data-testid="stMetric"]:hover {
+  background-color: var(--gf-elevated);
+  border-color: var(--gf-border-strong);
+  border-top-color: var(--gf-accent);
+}
+
+.stApp [data-testid="stMetricLabel"],
+.stApp [data-testid="stMetricLabel"] p {
+  font-family: var(--gf-font);
+  color: var(--gf-text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.stApp [data-testid="stMetricValue"],
+.stApp [data-testid="stMetricValue"] div {
+  font-family: var(--gf-font);
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--gf-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.stApp [data-testid="stMetricDelta"] {
+  font-family: var(--gf-font);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tighter gap between stacked metric cards */
+.stApp [data-testid="stElementContainer"]:has([data-testid="stMetric"]) {
+  margin-bottom: -0.35rem;
+}
+
+/* ---------------------------------------------------------
+   7. CONTAINERS, FORMS, EXPANDERS, TABS
+--------------------------------------------------------- */
+/* Border colour only: applies just where a bordered container exists */
+.stApp [data-testid="stVerticalBlockBorderWrapper"] {
+  border-color: var(--gf-border);
+  border-radius: var(--gf-radius);
+}
+
+.stApp [data-testid="stForm"] {
+  background-color: var(--gf-card);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius);
+  padding: var(--gf-space-5);
+  box-shadow: var(--gf-shadow);
+}
+
+/* Expanders */
+.stApp [data-testid="stExpander"] {
+  background-color: var(--gf-card);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius);
+  overflow: hidden;
+}
+
+.stApp [data-testid="stExpander"] details {
+  border: 0;
+  background: transparent;
+}
+
+.stApp [data-testid="stExpander"] summary {
+  font-family: var(--gf-font);
+  font-weight: 700;
+  color: var(--gf-text);
+  padding: var(--gf-space-3) var(--gf-space-4);
+  transition: background-color var(--gf-fast) var(--gf-ease), color var(--gf-fast) var(--gf-ease);
+}
+
+.stApp [data-testid="stExpander"] summary:hover {
+  background-color: var(--gf-elevated);
+  color: var(--gf-accent);
+}
+
+.stApp [data-testid="stExpander"] details[open] > summary {
+  border-bottom: 1px solid var(--gf-border);
+}
+
+/* Tabs */
+.stApp [data-baseweb="tab-list"] {
+  gap: var(--gf-space-1);
+  border-bottom: 1px solid var(--gf-border);
+}
+
+.stApp [data-baseweb="tab-border"] {
+  background-color: var(--gf-border);
+}
+
+.stApp button[data-baseweb="tab"] {
+  font-family: var(--gf-font);
+  font-weight: 700;
+  color: var(--gf-text-muted);
+  background-color: transparent;
+  padding: var(--gf-space-3) var(--gf-space-4);
+  transition: color var(--gf-fast) var(--gf-ease), background-color var(--gf-fast) var(--gf-ease);
+}
+
+.stApp button[data-baseweb="tab"] p {
+  font-weight: inherit;
+  color: inherit;
+}
+
+.stApp button[data-baseweb="tab"]:hover {
+  color: var(--gf-text);
+  background-color: var(--gf-card);
+}
+
+.stApp button[data-baseweb="tab"][aria-selected="true"] {
+  color: var(--gf-accent);
+}
+
+.stApp [data-baseweb="tab-highlight"] {
+  background-color: var(--gf-accent);
+  height: 3px;
+}
+
+/* Popovers & dialogs */
+.stApp [data-testid="stPopover"] > div > button {
+  border-radius: var(--gf-radius-sm);
+}
+
+[data-testid="stDialog"] > div > div,
+div[role="dialog"] {
+  background-color: var(--gf-card);
+  border: 1px solid var(--gf-border-strong);
+  border-radius: var(--gf-radius);
+  color: var(--gf-text);
+}
+
+/* ---------------------------------------------------------
+   8. CAMERA & EXERCISE VISUALIZATION
+--------------------------------------------------------- */
+.stApp [data-testid="stCameraInput"] {
+  background-color: var(--gf-card);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius);
+  padding: var(--gf-space-3);
+}
+
+.stApp [data-testid="stCameraInput"] video,
+.stApp [data-testid="stCameraInput"] img {
+  border-radius: var(--gf-radius-sm);
+}
+
+/* Live video, annotated frames, pose overlays */
+.stApp [data-testid="stImage"] img,
+.stApp [data-testid="stVideo"] video,
+.stApp [data-testid="stVideo"] iframe,
+.stApp video,
+.stApp [data-testid="stCustomComponentV1"] iframe,
+.stApp [data-testid="stIFrame"] iframe {
+  background-color: #000;
+  border: 1px solid var(--gf-border-strong);
+  border-radius: var(--gf-radius);
+  box-shadow: var(--gf-shadow);
+  max-width: 100%;
+}
+
+.stApp [data-testid="stImage"] img {
+  height: auto;
+}
+
+.stApp [data-testid="stImageCaption"] {
+  color: var(--gf-text-muted);
+  font-family: var(--gf-font);
+  font-size: 0.8rem;
+}
+
+/* Charts and plots */
+.stApp [data-testid="stPlotlyChart"],
+.stApp [data-testid="stVegaLiteChart"],
+.stApp [data-testid="stArrowVegaLiteChart"],
+.stApp [data-testid="stPyplot"] {
+  background-color: var(--gf-card);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius);
+  padding: var(--gf-space-3);
+}
+
+/* ---------------------------------------------------------
+   9. ALERTS, STATUS, PROGRESS, TOASTS
+--------------------------------------------------------- */
+.stApp [data-testid="stAlert"],
+.stApp [data-testid="stAlertContainer"] {
+  font-family: var(--gf-font);
+  background-color: var(--gf-info-soft);
+  border: 1px solid var(--gf-border);
+  border-left: 4px solid var(--gf-info);
+  border-radius: var(--gf-radius-sm);
+  color: var(--gf-text);
+}
+
+.stApp [data-testid="stAlert"] p,
+.stApp [data-testid="stAlertContainer"] p {
+  color: var(--gf-text);
+}
+
+/* Info = AI coaching feedback: lime */
+.stApp [data-testid="stAlert"]:has([data-testid="stAlertContentInfo"]),
+.stApp [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) {
+  background-color: var(--gf-accent-soft);
+  border-left-color: var(--gf-accent);
+}
+
+.stApp [data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]),
+.stApp [data-testid="stAlertContainer"]:has([data-testid="stAlertContentSuccess"]) {
+  background-color: var(--gf-success-soft);
+  border-left-color: var(--gf-success);
+}
+
+.stApp [data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]),
+.stApp [data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]) {
+  background-color: var(--gf-warning-soft);
+  border-left-color: var(--gf-warning);
+}
+
+.stApp [data-testid="stAlert"]:has([data-testid="stAlertContentError"]),
+.stApp [data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]) {
+  background-color: var(--gf-error-soft);
+  border-left-color: var(--gf-error);
+}
+
+/* Status container (st.status) */
+.stApp [data-testid="stStatus"],
+.stApp [data-testid="stStatusContainer"] {
+  background-color: var(--gf-card);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius);
+  font-family: var(--gf-font);
+}
+
+.stApp [data-testid="stStatusWidget"] {
+  color: var(--gf-text-muted);
+  font-family: var(--gf-font);
+}
+
+/* Progress bar */
+.stApp [data-testid="stProgress"] [role="progressbar"] > div {
+  background-color: var(--gf-elevated);
+  border-radius: var(--gf-radius-sm);
+}
+
+.stApp [data-testid="stProgress"] [role="progressbar"] > div > div {
+  background-color: var(--gf-accent);
+  border-radius: var(--gf-radius-sm);
+  transition: width 240ms var(--gf-ease);
+}
+
+.stApp [data-testid="stProgress"] p {
+  color: var(--gf-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Spinner & toast */
+.stApp [data-testid="stSpinner"] {
+  color: var(--gf-text-muted);
+  font-family: var(--gf-font);
+}
+
+[data-testid="stToast"] {
+  background-color: var(--gf-elevated);
+  border: 1px solid var(--gf-border-strong);
+  border-left: 4px solid var(--gf-accent);
+  border-radius: var(--gf-radius-sm);
+  color: var(--gf-text);
+  font-family: var(--gf-font);
+  box-shadow: var(--gf-shadow);
+}
+
+/* ---------------------------------------------------------
+   10. TABLES & DATAFRAMES
+--------------------------------------------------------- */
+.stApp [data-testid="stDataFrame"],
+.stApp [data-testid="stTable"] {
+  font-family: var(--gf-font);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius);
+  overflow: hidden;
+}
+
+.stApp [data-testid="stTable"] table {
+  border-collapse: collapse;
+  width: 100%;
+  color: var(--gf-text);
+  background-color: var(--gf-card);
+}
+
+.stApp [data-testid="stTable"] thead th {
+  background-color: var(--gf-elevated);
+  color: var(--gf-text-muted);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  text-align: left;
+  border-bottom: 1px solid var(--gf-border-strong);
+}
+
+.stApp [data-testid="stTable"] td,
+.stApp [data-testid="stTable"] th {
+  padding: var(--gf-space-3) var(--gf-space-4);
+  border-color: var(--gf-border);
+}
+
+.stApp [data-testid="stTable"] tbody tr:hover td {
+  background-color: var(--gf-elevated);
+}
+
+/* ---------------------------------------------------------
+   11. LINKS, CODE, DIVIDERS, SCROLLBARS
+--------------------------------------------------------- */
+.stApp a {
+  color: var(--gf-accent);
+  text-decoration-color: var(--gf-accent-line);
+  text-underline-offset: 3px;
+  transition: color var(--gf-fast) var(--gf-ease);
+}
+
+.stApp a:hover {
+  color: var(--gf-accent-hover);
+  text-decoration-color: var(--gf-accent-hover);
+}
+
+.stApp [data-testid="stSidebarNav"] a,
+.stApp [data-testid="stSidebarNavLink"] {
+  text-decoration: none;
+}
+
+.stApp .stLinkButton > a {
+  color: var(--gf-text);
+  text-decoration: none;
+}
+
+.stApp code {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  background-color: var(--gf-elevated);
+  color: var(--gf-accent);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius-sm);
+  padding: 0.1em 0.4em;
+  font-size: 0.875em;
+}
+
+.stApp pre,
+.stApp [data-testid="stCode"] {
+  background-color: var(--gf-card);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius);
+}
+
+.stApp pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--gf-text);
+}
+
+.stApp hr {
+  border: 0;
+  border-top: 1px solid var(--gf-border);
+  margin: var(--gf-space-5) 0;
+}
+
+.stApp blockquote {
+  border-left: 3px solid var(--gf-accent);
+  background-color: var(--gf-accent-soft);
+  color: var(--gf-text);
+  padding: var(--gf-space-3) var(--gf-space-4);
+  border-radius: 0 var(--gf-radius-sm) var(--gf-radius-sm) 0;
+}
+
+.stApp ::selection {
+  background-color: var(--gf-accent);
+  color: var(--gf-accent-ink);
+}
+
+/* Scrollbars */
+.stApp * {
+  scrollbar-color: var(--gf-border-strong) transparent;
+  scrollbar-width: thin;
+}
+
+.stApp ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.stApp ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.stApp ::-webkit-scrollbar-thumb {
+  background-color: var(--gf-border-strong);
+  border-radius: 6px;
+  border: 2px solid var(--gf-bg);
+}
+
+.stApp ::-webkit-scrollbar-thumb:hover {
+  background-color: var(--gf-accent);
+}
+
+/* ---------------------------------------------------------
+   12. FOCUS, MOTION, RESPONSIVE
+--------------------------------------------------------- */
+/* Visible keyboard focus everywhere */
+.stApp button:focus-visible,
+.stApp a:focus-visible,
+.stApp summary:focus-visible,
+.stApp [role="tab"]:focus-visible,
+.stApp [role="slider"]:focus-visible,
+.stApp [data-baseweb="radio"]:has(input:focus-visible),
+.stApp [data-baseweb="checkbox"]:has(input:focus-visible) {
+  outline: 2px solid var(--gf-accent-hover);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stApp,
+  .stApp *,
+  [data-baseweb="popover"],
+  [data-testid="stToast"] {
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    scroll-behavior: auto;
+  }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .stApp .block-container,
+  .stApp [data-testid="stMainBlockContainer"] {
+    padding: 2.5rem 1.5rem 3rem;
+  }
+
+  .stApp h1 {
+    font-size: 2.1rem;
+  }
+}
+
+/* Phone */
+@media (max-width: 768px) {
+  .stApp .block-container,
+  .stApp [data-testid="stMainBlockContainer"] {
+    padding: 2rem 1rem 2.5rem;
+  }
+
+  .stApp h1 {
+    font-size: 1.75rem;
+  }
+
+  .stApp h2 {
+    font-size: 1.35rem;
+  }
+
+  .stApp [data-testid="stMetric"] {
+    padding: 0.4rem 0.7rem;
+  }
+
+  .stApp [data-testid="stMetricValue"],
+  .stApp [data-testid="stMetricValue"] div {
+    font-size: 1.25rem;
+  }
+
+  .stApp [data-testid="stForm"] {
+    padding: var(--gf-space-4);
+  }
+
+  /* Larger touch targets */
+  .stApp .stButton > button,
+  .stApp .stDownloadButton > button,
+  .stApp .stFormSubmitButton > button,
+  .stApp [data-testid="stBaseButton-secondary"],
+  .stApp [data-testid="stBaseButton-primary"] {
+    min-height: 3rem;
+    width: 100%;
+  }
+}
+
+/* Small phone */
+@media (max-width: 480px) {
+  .stApp .block-container,
+  .stApp [data-testid="stMainBlockContainer"] {
+    padding: 1.5rem 0.75rem 2rem;
+  }
+
+  .stApp h1 {
+    font-size: 1.5rem;
+  }
+
+  .stApp button[data-baseweb="tab"] {
+    padding: var(--gf-space-2) var(--gf-space-3);
+  }
+}
