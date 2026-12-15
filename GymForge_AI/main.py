@@ -71,7 +71,7 @@ def main():
             
             st.markdown("")
             
-            start_session_button = st.button("Start Workout",key="start_session_button",width="stretch")   
+            start_session_button = st.button("Start Workout",key="start_session_button")   
             
             if start_session_button:
                 st.session_state.exercise_type = plan_exercise
@@ -103,7 +103,7 @@ def main():
             
             st.info(f"**{exercise}** -- {sets} Sets/{reps} Reps")
             
-            end_session_button = st.button("End Workout",key = "end_session_button",width="stretch")
+            end_session_button = st.button("End Workout",key = "end_session_button")
             
             if end_session_button:
                 st.session_state.workout_started = False
@@ -243,10 +243,11 @@ def main():
                 key="exercise_analysis",
                 mode=WebRtcMode.SENDRECV,
                 video_processor_factory=VideoProcessorClass,
-                rtc_configuration={"iceServers": [{"urls": ["stun:stun.l.google.com:19302"]}]},
-                media_stream_constraints={"video": True, "audio": False},
+                rtc_configuration={"iceServers": [{"urls": ["stun:https://google.com"]}]},
+                media_stream_constraints={"video": {"width": 640, "height": 360, "frameRate": 24}, "audio": False},
                 async_processing=True,
             )
+
 
         
         sync_metrics_update(context)
