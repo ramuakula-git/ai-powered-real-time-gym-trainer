@@ -3,281 +3,327 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GymForge AI — Real-Time AI Gym Trainer</title>
+    <title>Gym Forge AI — AI Powered Real Time Gym Trainer</title>
+    <meta
+      name="description"
+      content="Gym Forge AI turns your webcam into a real-time AI gym trainer with pose tracking, rep counting and voice coaching."
+    />
     <link rel="stylesheet" href="style.css" />
-    <style>
-      @font-face {
-        font-family: "Averta";
-        src: url("fonts/Averta.woff2") format("woff2");
-        font-weight: normal;
-        font-style: normal;
-        font-display: swap;
-      }
-    </style>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&family=Instrument+Serif:ital,wght@0,400;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
-    <!-- GRID OVERLAY -->
-    <div class="grid-overlay" aria-hidden="true"></div>
+    <div class="bg-grid" aria-hidden="true"></div>
 
-    <!-- NAV -->
-    <nav class="nav">
-      <div class="nav-logo">
-        <span class="logo-bracket">(</span>GYMFORGE AI<span
-          class="logo-bracket"
-          >)</span
-        >
-      </div>
-      <div class="nav-links">
-        <a href="#visuals">Exercises</a>
-        <a href="#demo">Demo</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </nav>
+    <!-- TOP NAVIGATION -->
+    <header class="topbar">
+      <a href="#" class="brand">
+        <span class="brand-mark">GF</span>
+        <span class="brand-text">GYM FORGE <span class="accent">AI</span></span>
+      </a>
+      <nav class="nav-menu">
+        <a href="#exercises">Movements</a>
+        <a href="#video">Demo Video</a>
+        <a href="#pipeline">How It Works</a>
+        <a href="#demo">Live Engine</a>
+        <a href="#contact">Connect</a>
+      </nav>
+      <!-- TODO: replace with your deployed Streamlit URL -->
+      <a
+        href="https://streamlit.app"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="nav-cta"
+      >
+        Launch App ↗
+      </a>
+    </header>
 
-    <!-- HERO -->
-    <section class="hero" id="hero">
-      <div class="hero-tag">
-        <span class="dot"></span>
-        <span>AI-POWERED · REAL-TIME · VOICE GYM TRAINER</span>
-      </div>
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span>AI POWERED REAL TIME GYM TRAINER</span>
+          </div>
 
-      <h1 class="hero-title">
-        <span class="line-one">REAL-TIME</span>
-        <span class="line-two">AI GYM<br />TRAINER</span>
-      </h1>
+          <h1 class="hero-headline">
+            FORGE PERFECT<br />
+            <span class="gradient-text">FORM IN REAL TIME.</span>
+          </h1>
 
-      <p class="hero-sub">
-        Your form. Analyzed. Corrected. Spoken aloud in milliseconds.<br />
-        MediaPipe 33-point pose tracking paired with proactive Groq AI voice
-        coaching.
-      </p>
+          <p class="hero-description">
+            <strong>Gym Forge AI</strong> turns any standard webcam into an
+            intelligent biomechanics lab—tracking 33 skeletal keypoints,
+            validating joint angles, counting reps, and speaking instant form
+            corrections via Groq LLM voice coaching.
+          </p>
 
-      <div class="hero-cta-row">
-        <!-- Replace href below with your deployed Streamlit Cloud URL -->
-        <a
-          href="https://streamlit.app"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-primary"
-          id="cta-button"
-        >
-          <span>Launch AI Trainer</span>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path
-              d="M3 8H13M13 8L9 4M13 8L9 12"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+          <div class="hero-actions">
+            <a
+              href="https://streamlit.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-lime"
+            >
+              Start Workout Session
+              <span class="arrow">→</span>
+            </a>
+            <a href="#video" class="btn-outline">Watch Demo</a>
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi-item">
+              <span class="kpi-num">33</span>
+              <span class="kpi-label">Pose Keypoints</span>
+            </div>
+            <div class="kpi-item">
+              <span class="kpi-num">05</span>
+              <span class="kpi-label">Exercise Engines</span>
+            </div>
+            <div class="kpi-item">
+              <span class="kpi-num">TTS</span>
+              <span class="kpi-label">Proactive Voice</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE HUD PREVIEW CARD -->
+        <div class="hero-hud">
+          <div class="hud-header">
+            <span class="hud-tag">● LIVE BIOMECHANICS STREAM</span>
+            <span class="hud-fps">30 FPS · WEBRTC</span>
+          </div>
+
+          <div class="hud-visual">
+            <img
+              src="./IMG/squats.png"
+              alt="Squat real-time joint telemetry"
+              loading="eager"
             />
-          </svg>
-        </a>
-        <a href="#demo-video" class="btn-ghost">WATCH DEMO ↓</a>
-      </div>
+            <div class="hud-scan"></div>
+            <div class="hud-badge top-left">KNEE: 88° [PARALLEL]</div>
+            <div class="hud-badge bottom-right">BACK: 168° [NEUTRAL]</div>
+          </div>
 
-      <!-- Live metrics strip -->
-      <div class="metrics-strip">
-        <div class="metric">
-          <span class="metric-val">33<span class="unit">pts</span></span>
-          <span class="metric-label">Body Landmarks</span>
-        </div>
-        <div class="metric-divider"></div>
-        <div class="metric">
-          <span class="metric-val">5<span class="unit"></span></span>
-          <span class="metric-label">Core Exercises</span>
-        </div>
-        <div class="metric-divider"></div>
-        <div class="metric">
-          <span class="metric-val">AI<span class="unit">+TTS</span></span>
-          <span class="metric-label">Live Voice Coach</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- VISUAL SECTION -->
-    <section class="visuals" id="visuals">
-      <div class="section-header center-header">
-        <span class="section-tag">// SUPPORTED MOVEMENTS</span>
-        <h2 class="section-title">Built for<br /><em>real athletes</em></h2>
-      </div>
-
-      <div class="card-grid">
-        <!-- Card 1: Squats -->
-        <div class="img-card card-tilt-left card-float-1">
-          <div class="card-inner">
-            <div class="card-img-wrap">
-              <img
-                src="./IMGs/i1.png"
-                alt="Squats knee and back angle tracking"
-                onerror="this.parentElement.classList.add('img-placeholder')"
-              />
-              <div class="card-scan-line"></div>
+          <div class="hud-coach-bar">
+            <span class="coach-icon">🤖</span>
+            <div class="coach-msg">
+              <span class="coach-title">AI VOICE COACH · ACTIVE</span>
+              <p>"Great squat depth! Keep your chest lifted on the drive up."</p>
             </div>
-            <div class="card-corner tl"></div>
-            <div class="card-corner tr"></div>
-            <div class="card-corner bl"></div>
-            <div class="card-corner br"></div>
           </div>
         </div>
+      </section>
 
-        <!-- Card 2: Biceps Curls (tall center) -->
-        <div class="img-card card-center card-float-2">
-          <div class="card-inner">
-            <div class="card-img-wrap">
-              <img
-                src="./IMGs/i2.png"
-                alt="Dumbbell Biceps Curls elbow and swing detection"
-                onerror="this.parentElement.classList.add('img-placeholder')"
-              />
-              <div class="card-scan-line"></div>
+      <!-- 5 EXERCISES -->
+      <section class="section" id="exercises">
+        <div class="section-head">
+          <span class="eyebrow">// BIOMECHANICAL DETECTORS</span>
+          <h2>5 Core Movements. <span class="accent">Zero Guesswork.</span></h2>
+          <p>
+            Every movement runs on a dedicated state machine checking primary
+            range-of-motion angles and posture guardrails.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="exercise-card">
+            <div class="card-top">
+              <span class="card-index">01</span>
+              <span class="card-metric">Knee &amp; Back Angle</span>
             </div>
-            <div class="card-corner tl"></div>
-            <div class="card-corner tr"></div>
-            <div class="card-corner bl"></div>
-            <div class="card-corner br"></div>
-          </div>
-        </div>
-
-        <!-- Card 3: Lunges -->
-        <div class="img-card card-tilt-right card-float-3">
-          <div class="card-inner">
-            <div class="card-img-wrap">
-              <img
-                src="./IMGs/i3.png"
-                alt="Lunges front knee flexion and torso alignment"
-                onerror="this.parentElement.classList.add('img-placeholder')"
-              />
-              <div class="card-scan-line"></div>
+            <div class="card-media">
+              <img src="./IMG/squats.png" alt="Squats pose detection" loading="lazy" />
             </div>
-            <div class="card-corner tl"></div>
-            <div class="card-corner tr"></div>
-            <div class="card-corner bl"></div>
-            <div class="card-corner br"></div>
-          </div>
-        </div>
+            <h3>Squats</h3>
+            <p>
+              Monitors hip-knee-ankle flexion for parallel depth while guarding
+              against forward torso collapse.
+            </p>
+          </article>
 
-        <!-- Card 4: Push-ups -->
-        <div class="img-card card-tilt-right card-float-4">
-          <div class="card-inner">
-            <div class="card-img-wrap">
-              <img
-                src="./IMGs/i4.png"
-                alt="Push-ups elbow depth and hip alignment"
-                onerror="this.parentElement.classList.add('img-placeholder')"
-              />
-              <div class="card-scan-line"></div>
+          <article class="exercise-card">
+            <div class="card-top">
+              <span class="card-index">02</span>
+              <span class="card-metric">Elbow &amp; Swing Check</span>
             </div>
-            <div class="card-corner tl"></div>
-            <div class="card-corner tr"></div>
-            <div class="card-corner bl"></div>
-            <div class="card-corner br"></div>
-          </div>
-        </div>
-
-        <!-- Card 5: Shoulder Press -->
-        <div class="img-card card-center card-float-5">
-          <div class="card-inner">
-            <div class="card-img-wrap">
+            <div class="card-media">
               <img
-                src="./IMGs/i5.png"
-                alt="Shoulder Press overhead lockout and back arch check"
-                onerror="this.parentElement.classList.add('img-placeholder')"
+                src="./IMG/bicep.png"
+                alt="Biceps curls pose detection"
+                loading="lazy"
               />
-              <div class="card-scan-line"></div>
             </div>
-            <div class="card-corner tl"></div>
-            <div class="card-corner tr"></div>
-            <div class="card-corner bl"></div>
-            <div class="card-corner br"></div>
-          </div>
-        </div>
+            <h3>Biceps Curls (Dumbbell)</h3>
+            <p>
+              Tracks full elbow extension-to-peak contraction and flags upper-arm
+              momentum swinging.
+            </p>
+          </article>
 
-        <!-- Card 6: Live Dashboard / Voice Feedback -->
-        <div class="img-card card-tilt-left card-float-6">
-          <div class="card-inner">
-            <div class="card-img-wrap">
+          <article class="exercise-card">
+            <div class="card-top">
+              <span class="card-index">03</span>
+              <span class="card-metric">Lead Knee &amp; Torso</span>
+            </div>
+            <div class="card-media">
+              <img src="./IMG/lunge.png" alt="Lunges pose detection" loading="lazy" />
+            </div>
+            <h3>Lunges</h3>
+            <p>
+              Evaluates split-stance knee flexion depth, upright torso posture,
+              and lower-body balance.
+            </p>
+          </article>
+
+          <article class="exercise-card">
+            <div class="card-top">
+              <span class="card-index">04</span>
+              <span class="card-metric">Elbow &amp; Hip Alignment</span>
+            </div>
+            <div class="card-media">
+              <img src="./IMG/pushup.png" alt="Push-ups pose detection" loading="lazy" />
+            </div>
+            <h3>Push-ups</h3>
+            <p>
+              Validates chest-to-floor elbow flexion while ensuring plank hip
+              alignment without sagging.
+            </p>
+          </article>
+
+          <article class="exercise-card">
+            <div class="card-top">
+              <span class="card-index">05</span>
+              <span class="card-metric">Lockout &amp; Back Arch</span>
+            </div>
+            <div class="card-media">
               <img
-                src="./IMGs/i6.png"
-                alt="Real-time AI voice coach and workout history dashboard"
-                onerror="this.parentElement.classList.add('img-placeholder')"
+                src="./IMG/shoulder.png"
+                alt="Shoulder press pose detection"
+                loading="lazy"
               />
-              <div class="card-scan-line"></div>
             </div>
-            <div class="card-corner tl"></div>
-            <div class="card-corner tr"></div>
-            <div class="card-corner bl"></div>
-            <div class="card-corner br"></div>
-          </div>
+            <h3>Shoulder Press</h3>
+            <p>
+              Measures overhead arm extension lockout and detects lower-back
+              hyperextension under load.
+            </p>
+          </article>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- DEMO SECTION -->
-    <section class="demo" id="demo">
-      <div class="section-header center-header">
-        <span class="section-tag">// LIVE DEMO</span>
-        <h2 class="section-title">See it in<br /><em>action</em></h2>
-        <p class="section-desc">
-          Watch GymForge AI track joint angles, count reps, and speak real-time
-          posture corrections using only your webcam.
-        </p>
-      </div>
+      <!-- DEMO VIDEO (./video/VID_20261215_161406.mp4) -->
+      <section class="section" id="video">
+        <div class="section-head">
+          <span class="eyebrow">// SEE IT IN ACTION</span>
+          <h2>Watch Gym Forge AI <span class="accent">Train You</span></h2>
+          <p>
+            A real workout session: live pose tracking, rep counting and
+            spoken form feedback from the AI coach.
+          </p>
+        </div>
 
-      <div class="video-wrapper" id="demo-video">
-        <div class="video-glow"></div>
-        <div class="video-container">
-          <div class="video-corner tl"></div>
-          <div class="video-corner tr"></div>
-          <div class="video-corner bl"></div>
-          <div class="video-corner br"></div>
-          <div class="video-status">
-            <span class="dot pulse-dot"></span>
-            <span>LIVE POSE ENGINE</span>
+        <div class="video-frame">
+          <div class="hud-header">
+            <span class="hud-tag">● DEMO RECORDING</span>
+            <span class="hud-fps">REAL SESSION · NO EDITS</span>
           </div>
-          <!-- Make sure your demo video is saved at LandingPage/videos/demo.mp4 -->
           <video
-            src="./videos/demo.mp4"
+            class="demo-video"
             controls
-            autoplay
-            muted
-            loop
             playsinline
-            style="width: 100%; height: 100%; object-fit: cover; display: block;"
-          ></video>
+            preload="metadata"
+            poster="./IMG/squats.png"
+          >
+            <source src="./video/VID_20261215_161406.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- CONTACT / FOOTER -->
-    <footer class="footer" id="contact" style="text-align: center; padding: 60px 20px;">
-      <div class="section-header center-header">
-        <span class="section-tag">// BUILT BY RAMU AKULA</span>
-        <h2 class="section-title">Ready to<br /><em>train smarter?</em></h2>
+      <!-- PIPELINE -->
+      <section class="section" id="pipeline">
+        <div class="section-head">
+          <span class="eyebrow">// REAL-TIME PIPELINE</span>
+          <h2>From Webcam Frame to <span class="accent">Voice Cue</span></h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-box">
+            <span class="step-num">STEP 01</span>
+            <h3>33-Point Pose Extraction</h3>
+            <p>
+              Streamlit-WebRTC streams live video into MediaPipe Pose
+              Landmarker to map body coordinates in real time.
+            </p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 02</span>
+            <h3>Joint Angle State Machine</h3>
+            <p>
+              Custom Python detectors calculate vector angles, validate form
+              thresholds, and increment sets and reps.
+            </p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">STEP 03</span>
+            <h3>Groq LLM + TTS Voice Coach</h3>
+            <p>
+              Workout events trigger context-aware coaching cues converted to
+              instant browser audio and saved to SQLite.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta-banner" id="demo">
+        <div class="cta-inner">
+          <span class="eyebrow">// READY TO TRAIN</span>
+          <h2>Experience Gym Forge AI Live</h2>
+          <p>
+            Select your target exercise, sets, and reps—and let your AI
+            Powered Real Time Gym Trainer guide every repetition.
+          </p>
+          <div class="hero-actions cta-actions">
+            <a
+              href="https://streamlit.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-lime"
+            >
+              Open Live Trainer ↗
+            </a>
+            <!-- TODO: replace with your repo URL -->
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline"
+            >
+              View Source on GitHub ↗
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer" id="contact">
+      <div class="footer-left">
+        <strong>GYM FORGE AI</strong> · AI Powered Real Time Gym Trainer
       </div>
-      <div class="hero-cta-row" style="justify-content: center; margin-top: 24px;">
-        <a
-          href="https://github.com/ramuakula-git/ai-powered-real-time-gym-trainer"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-ghost"
-        >
-          GITHUB REPO ↗
-        </a>
-        <!-- Replace with your LinkedIn URL -->
-        <a
-          href="https://linkedin.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-ghost"
-        >
-          LINKEDIN ↗
-        </a>
+      <div class="footer-right">
+        <span>Built by <strong>Ramu Akula</strong></span>
+        <!-- TODO: replace with your profile URLs -->
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </div>
     </footer>
   </body>
