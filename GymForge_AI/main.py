@@ -1,7 +1,6 @@
 import streamlit as st
 import base64
 import os
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
 import time
 import pandas as pd
 from dotenv import load_dotenv
@@ -19,6 +18,9 @@ from services.vision.exercise_video_processor import VideoProcessorClass
 from services.tracking.metrics import sync_metrics_update
 from services.persistence.exercise_repository import get_users_exercises
 
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 def main():
     st.set_page_config(
         page_icon = "🏋️",
@@ -26,8 +28,8 @@ def main():
         initial_sidebar_state="expanded",
         layout="centered"
     )
-    load_css(os.path.join(os.getcwd(),"static","style.css"))
-    inject_local_font(os.path.join(os.getcwd(),"static","AdobeClean.otf"),"AdobeClean")
+    load_css(os.path.join(BASE_DIR,"static","style.css"))
+    inject_local_font(os.path.join(BASE_DIR,"static","AdobeClean.otf"),"AdobeClean")
     
     init_db()
     
@@ -183,7 +185,7 @@ def main():
         
     if not workout_started:
         def img_to_base64(rel_path):
-            full_path = os.path.join(os.getcwd(), rel_path)
+            full_path = os.path.join(BASE_DIR, rel_path)
             if not os.path.exists(full_path):
                 return ""
             with open(full_path, "rb") as f:
