@@ -4,8 +4,6 @@ import os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 import time
 import pandas as pd
-
-
 from dotenv import load_dotenv
 from groq import Groq
 from services.coaching.llm import LLMCoach
@@ -242,16 +240,14 @@ def main():
 
     else:
         context = webrtc_streamer(
-            key="exercise-analysis",
-            mode=WebRtcMode.SENDRECV,
-            video_processor_factory=VideoProcessorClass,
-            rtc_configuration={"iceServers": []},
-            media_stream_constraints={
-                "video": {"width": 600, "height": 340, "frameRate": 24},
-                "audio": False,
-            },
-            async_processing=True,
-        )
+                key="exercise_analysis",
+                mode=WebRtcMode.SENDRECV,
+                video_processor_factory=VideoProcessorClass,
+                rtc_configuration={"iceServers": [{"urls": ["stun:stun.l.google.com:19302"]}]},
+                media_stream_constraints={"video": True, "audio": False},
+                async_processing=True,
+            )
+
         
         sync_metrics_update(context)
         if context.state.playing:
