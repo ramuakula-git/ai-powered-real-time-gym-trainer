@@ -247,6 +247,7 @@ def main():
                 media_stream_constraints={"video": {"width": 640, "height": 360, "frameRate": 24}, "audio": False},
                 async_processing=True,
             )
+    
 
 
         
