@@ -1,8 +1,10 @@
 import streamlit as st
 import base64
 import os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 import time
 import pandas as pd
+
 
 from dotenv import load_dotenv
 from groq import Groq
